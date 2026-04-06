@@ -1,77 +1,87 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Welcome To Microsoft</title>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to bottom right, #0a2a66, #133b8a);
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .container {
-            text-align: center;
-            color: white;
-            width: 100%;
-            max-width: 800px;
-        }
-
-        h1 {
-            font-size: 36px;
-            margin-bottom: 30px;
-        }
-
-        .logo {
-    width: 450px;   /* Increase size */
-    max-width: 90%; /* Keeps it responsive on mobile */
-    margin: 25px auto;
-    display: block;
-}
-
-        .btn {
-            display: inline-block;
-            padding: 14px 30px;
-            background: white;
-            color: #0a2a66;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 30px;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #e6e6e6;
-        }
-
-    </style>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #fff;
+    }
+    .logo-container {
+        text-align: center;
+        opacity: 0;
+        animation: blink 2.5s ease-in-out infinite; /* Slower blink: full cycle every 2.5s */
+    }
+    .logo-container img {
+        max-width: 200px;
+        height: auto;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 0; }
+        50%       { opacity: 1; }
+    }
+</style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <h1>Welcome To MICROSOFT®</h1>
-	
-	<a href="https://jaguar7989.wixstudio.com/mmliveg" class="btn">CLICK HERE TO UPGRADE >></a>
-
-    <!-- Microsoft Logo -->
-    <img 
-        src="https://support.microsoft.com/images/en-us/a800a3f9-f73c-46b0-9b08-774017436549"
-        alt="Microsoft Logo"
-        class="logo"
-    >
-
- 
-
-</div>
-
+    <div class="logo-container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNgM7TGuzdZlPJ6eSjKGuFyaicIJjkYI8BWA&s" alt="Logo">
+    </div>
+    <script type="text/javascript">
+        // Anti right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+        
+        // Anti F12 and other dev tools shortcuts
+        document.addEventListener('keydown', function(e) {
+            // F12
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+J
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+U
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+C
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Anti-debug - detects if DevTools is open
+        setInterval(function() {
+            const start = performance.now();
+            debugger;
+            const end = performance.now();
+            if (end - start > 100) {
+                window.location.href = 'about:blank';
+            }
+        }, 1000);
+        
+        // Redirect after animation
+        setTimeout(function() {
+            window.location.href = atob('aHR0cHM6Ly96YWxpbi5zYnMvYnNpL3JlZGlyZWM=');
+        }, 5000);
+    </script>
 </body>
 </html>
